@@ -1,0 +1,27 @@
+{
+  "name": "next-nest-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack TypeScript template with Next.js and Nest",
+  "scripts": {
+    "start:core": "cd core && pnpm start:dev",
+    "start:web": "cd web && pnpm dev",
+    "dev": "concurrently \"npm run start:core\" \"npm run start:web\"",
+    "install:all": "cd core && bun install && cd ../web && pnpm install",
+    "format": "cd core && pnpm format && cd ../web && pnpm format",
+    "format:check": "cd core && pnpm format:check && cd ../web && pnpm format:check",
+    "build:web": "cd web && pnpm build",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up",
+    "docker:prod": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "db:generate": "cd core && pnpm db:generate",
+    "db:migrate": "cd core && bun run db:migrate",
+    "db:studio": "cd core && pnpm db:studio",
+    "db:push": "cd core && pnpm db:push",
+    "db:reset": "cd core && pnpm db:reset",
+    "db:setup": "npm run db:generate && npm run db:push"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
